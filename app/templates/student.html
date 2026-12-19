@@ -1,0 +1,28 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Student - Smart Library</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; padding: 40px; }
+        .form-box { background: white; max-width: 450px; margin: auto; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #212529; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #0d6efd; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
+        .back-link { display: block; text-align: center; margin-top: 15px; text-decoration: none; color: #0d6efd; }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h2>Add New Student</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="student_name" placeholder="Student Name" required>
+            <input type="text" name="roll_no" placeholder="Roll Number" required>
+            <input type="text" name="student_class" placeholder="Class (e.g. 10th)" required>
+            <button type="submit">Save Student</button>
+        </form>
+        <a href="/" class="back-link">← Back to Home</a>
+    </div>
+</body>
+</html>

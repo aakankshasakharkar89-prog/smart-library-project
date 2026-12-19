@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Library</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f8f9fa; margin: 0; padding: 0; }
+        .navbar { background-color: #0d6efd; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .navbar-brand { font-size: 22px; font-weight: bold; }
+        .btn-light { background: white; color: black; padding: 6px 12px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 14px; }
+        .container { max-width: 1000px; margin: auto; padding: 0 15px; }
+        .card { background: white; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); padding: 20px; margin-bottom: 25px; }
+        .card-title { color: #0d6efd; margin-top: 0; margin-bottom: 15px; font-size: 18px; }
+        form.row { display: flex; gap: 10px; flex-wrap: wrap; }
+        form.row div { flex: 1; min-width: 180px; }
+        .form-control { width: 100%; padding: 8px 10px; border: 1px solid #ced4da; border-radius: 5px; box-sizing: border-box; }
+        .btn-primary { background-color: #0d6efd; color: white; border: none; padding: 9px 15px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; }
+        thead { background-color: #212529; color: white; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #dee2e6; }
+        .badge { background-color: #198754; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+        .btn-warning { background-color: #ffc107; color: black; padding: 5px 10px; text-decoration: none; border-radius: 4px; font-size: 13px; }
+        .btn-danger { background-color: #dc3545; color: white; padding: 5px 10px; text-decoration: none; border-radius: 4px; font-size: 13px; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-primary px-4 mb-4 shadow-sm">
+        <span class="navbar-brand mb-0 h1">Smart library</span>
+        <a href="/admin/" class="btn btn-light btn-sm fw-bold">Admin Panel</a>
+    </nav>
+
+    <div class="container">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h5 class="card-title text-primary mb-3">Add New Book</h5>
+                <form method="POST" class="row g-3">
+                    {% csrf_token %}
+                    <div class="col-md-3">
+                        <input type="text" name="book_name_id" class="form-control" placeholder="Enter Book ID" required>
+                    </div>
+                    <div class="col-md-4">
+                        <input type="text" name="book_name" class="form-control" placeholder="Enter Book Title" required>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" name="author" class="form-control" placeholder="Enter Author Name" required>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">+ Add Book</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-primary mb-3">Library Books</h5>
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Book ID</th>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for book in books %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ book.book_name_id }}</td>
+                            <td>{{ book.book_name }}</td>
+                            <td>{{ book.author }}</td>
+                            <td><span class="badge bg-success">Available</span></td>
+                            <td>
+                                <a href="#" class="btn btn-warning btn-sm">Issue Book</a>
+                                <a href="{% url 'delete_book' book.id %}" class="btn btn-danger btn-sm">Delete</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">No books added yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

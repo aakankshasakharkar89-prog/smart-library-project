@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Library</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+        /* Top Dark Navbar */
+        .navbar {
+            background-color: #212529;
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-brand {
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        /* Center Welcome Card */
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh;
+            padding: 20px;
+        }
+        .welcome-card {
+            background: white;
+            padding: 40px 50px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 550px;
+            width: 100%;
+        }
+        .welcome-card h1 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 28px;
+            color: #212529;
+        }
+        .welcome-card p {
+            color: #6c757d;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+        .card-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        /* Buttons Styling */
+        .btn {
+            padding: 8px 16px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .btn-outline-light {
+            border: 1px solid #f8f9fa;
+            color: #f8f9fa;
+            background: transparent;
+        }
+        .btn-dark {
+            background-color: #212529;
+            color: white;
+        }
+        .btn-primary {
+            background-color: #0d6efd;
+            color: white;
+        }
+        .btn-success {
+            background-color: #198754;
+            color: white;
+        }
+        .btn-warning {
+            background-color: #ffc107;
+            color: #212529;
+            font-weight: bold;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Dark Header -->
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">Smart Library</a>
+        <div class="nav-buttons">
+            <a href="/admin/" class="btn btn-outline-light">Admin Panel</a>
+            <a href="#" class="btn btn-primary">Add Student</a>
+            <a href="/student/" class="btn btn-primary">Add student</a>
+        </div>
+    </nav>
+
+    <!-- Center White Card -->
+    <div class="main-container">
+        <div class="welcome-card">
+            <h1>Welcome to Smart Library</h1>
+            <p>Manage students, add new books, or view all saved records below.</p>
+            
+            <div class="card-buttons">
+                <a href="/admin/" class="btn btn-dark">Admin Panel</a>
+            
+                <a href="/student/" class="btn btn-primary">Add student</a>
+                <a href="/books/" class="btn btn-success">Add Book</a>
+            </div>
+            
+            <div>
+                <a href="/books/" class="btn btn-warning">View Records Panel &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
